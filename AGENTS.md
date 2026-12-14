@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+# Project conventions
+- Keep routing in TanStack Start file routes; visitor enquiries open WhatsApp and are not stored because the business brief excludes backend persistence.
+- Keep company details in `src/config/site.ts`, service facts in `src/data/services.ts`, and page copy in `src/i18n/`; reuse page layouts across French and Arabic.
