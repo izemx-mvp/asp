@@ -10,33 +10,362 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AProposRouteImport } from './routes/a-propos'
+import { Route as ClimatisationRouteImport } from './routes/climatisation'
+import { Route as ConfidentialiteRouteImport } from './routes/confidentialite'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as ElectromenagerRouteImport } from './routes/electromenager'
+import { Route as ElectroniqueTvRouteImport } from './routes/electronique-tv'
+import { Route as MachinesACafeRouteImport } from './routes/machines-a-cafe'
+import { Route as MentionsLegalesRouteImport } from './routes/mentions-legales'
+import { Route as PartenariatSavRouteImport } from './routes/partenariat-sav'
+import { Route as ServicesRouteImport } from './routes/services'
+import { Route as ArIndexRouteImport } from './routes/ar/index'
+import { Route as ArAProposRouteImport } from './routes/ar/a-propos'
+import { Route as ArClimatisationRouteImport } from './routes/ar/climatisation'
+import { Route as ArConfidentialiteRouteImport } from './routes/ar/confidentialite'
+import { Route as ArContactRouteImport } from './routes/ar/contact'
+import { Route as ArElectromenagerRouteImport } from './routes/ar/electromenager'
+import { Route as ArElectroniqueTvRouteImport } from './routes/ar/electronique-tv'
+import { Route as ArMachinesACafeRouteImport } from './routes/ar/machines-a-cafe'
+import { Route as ArMentionsLegalesRouteImport } from './routes/ar/mentions-legales'
+import { Route as ArPartenariatSavRouteImport } from './routes/ar/partenariat-sav'
+import { Route as ArServicesRouteImport } from './routes/ar/services'
+import { Route as BlogIndexRouteImport } from './routes/blog/index'
+import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
+import { Route as ArBlogIndexRouteImport } from './routes/ar/blog/index'
+import { Route as ArBlogSlugRouteImport } from './routes/ar/blog/$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AProposRoute = AProposRouteImport.update({
+  id: '/a-propos',
+  path: '/a-propos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ClimatisationRoute = ClimatisationRouteImport.update({
+  id: '/climatisation',
+  path: '/climatisation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConfidentialiteRoute = ConfidentialiteRouteImport.update({
+  id: '/confidentialite',
+  path: '/confidentialite',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ElectromenagerRoute = ElectromenagerRouteImport.update({
+  id: '/electromenager',
+  path: '/electromenager',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ElectroniqueTvRoute = ElectroniqueTvRouteImport.update({
+  id: '/electronique-tv',
+  path: '/electronique-tv',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MachinesACafeRoute = MachinesACafeRouteImport.update({
+  id: '/machines-a-cafe',
+  path: '/machines-a-cafe',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MentionsLegalesRoute = MentionsLegalesRouteImport.update({
+  id: '/mentions-legales',
+  path: '/mentions-legales',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PartenariatSavRoute = PartenariatSavRouteImport.update({
+  id: '/partenariat-sav',
+  path: '/partenariat-sav',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesRoute = ServicesRouteImport.update({
+  id: '/services',
+  path: '/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArIndexRoute = ArIndexRouteImport.update({
+  id: '/ar/',
+  path: '/ar/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArAProposRoute = ArAProposRouteImport.update({
+  id: '/ar/a-propos',
+  path: '/ar/a-propos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArClimatisationRoute = ArClimatisationRouteImport.update({
+  id: '/ar/climatisation',
+  path: '/ar/climatisation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArConfidentialiteRoute = ArConfidentialiteRouteImport.update({
+  id: '/ar/confidentialite',
+  path: '/ar/confidentialite',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArContactRoute = ArContactRouteImport.update({
+  id: '/ar/contact',
+  path: '/ar/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArElectromenagerRoute = ArElectromenagerRouteImport.update({
+  id: '/ar/electromenager',
+  path: '/ar/electromenager',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArElectroniqueTvRoute = ArElectroniqueTvRouteImport.update({
+  id: '/ar/electronique-tv',
+  path: '/ar/electronique-tv',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArMachinesACafeRoute = ArMachinesACafeRouteImport.update({
+  id: '/ar/machines-a-cafe',
+  path: '/ar/machines-a-cafe',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArMentionsLegalesRoute = ArMentionsLegalesRouteImport.update({
+  id: '/ar/mentions-legales',
+  path: '/ar/mentions-legales',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArPartenariatSavRoute = ArPartenariatSavRouteImport.update({
+  id: '/ar/partenariat-sav',
+  path: '/ar/partenariat-sav',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArServicesRoute = ArServicesRouteImport.update({
+  id: '/ar/services',
+  path: '/ar/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogIndexRoute = BlogIndexRouteImport.update({
+  id: '/blog/',
+  path: '/blog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/blog/$slug',
+  path: '/blog/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArBlogIndexRoute = ArBlogIndexRouteImport.update({
+  id: '/ar/blog/',
+  path: '/ar/blog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArBlogSlugRoute = ArBlogSlugRouteImport.update({
+  id: '/ar/blog/$slug',
+  path: '/ar/blog/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/a-propos': typeof AProposRoute
+  '/climatisation': typeof ClimatisationRoute
+  '/confidentialite': typeof ConfidentialiteRoute
+  '/contact': typeof ContactRoute
+  '/electromenager': typeof ElectromenagerRoute
+  '/electronique-tv': typeof ElectroniqueTvRoute
+  '/machines-a-cafe': typeof MachinesACafeRoute
+  '/mentions-legales': typeof MentionsLegalesRoute
+  '/partenariat-sav': typeof PartenariatSavRoute
+  '/services': typeof ServicesRoute
+  '/ar/a-propos': typeof ArAProposRoute
+  '/ar/climatisation': typeof ArClimatisationRoute
+  '/ar/confidentialite': typeof ArConfidentialiteRoute
+  '/ar/contact': typeof ArContactRoute
+  '/ar/electromenager': typeof ArElectromenagerRoute
+  '/ar/electronique-tv': typeof ArElectroniqueTvRoute
+  '/ar/machines-a-cafe': typeof ArMachinesACafeRoute
+  '/ar/mentions-legales': typeof ArMentionsLegalesRoute
+  '/ar/partenariat-sav': typeof ArPartenariatSavRoute
+  '/ar/services': typeof ArServicesRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/ar/': typeof ArIndexRoute
+  '/blog/': typeof BlogIndexRoute
+  '/ar/blog/$slug': typeof ArBlogSlugRoute
+  '/ar/blog/': typeof ArBlogIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/a-propos': typeof AProposRoute
+  '/climatisation': typeof ClimatisationRoute
+  '/confidentialite': typeof ConfidentialiteRoute
+  '/contact': typeof ContactRoute
+  '/electromenager': typeof ElectromenagerRoute
+  '/electronique-tv': typeof ElectroniqueTvRoute
+  '/machines-a-cafe': typeof MachinesACafeRoute
+  '/mentions-legales': typeof MentionsLegalesRoute
+  '/partenariat-sav': typeof PartenariatSavRoute
+  '/services': typeof ServicesRoute
+  '/ar/a-propos': typeof ArAProposRoute
+  '/ar/climatisation': typeof ArClimatisationRoute
+  '/ar/confidentialite': typeof ArConfidentialiteRoute
+  '/ar/contact': typeof ArContactRoute
+  '/ar/electromenager': typeof ArElectromenagerRoute
+  '/ar/electronique-tv': typeof ArElectroniqueTvRoute
+  '/ar/machines-a-cafe': typeof ArMachinesACafeRoute
+  '/ar/mentions-legales': typeof ArMentionsLegalesRoute
+  '/ar/partenariat-sav': typeof ArPartenariatSavRoute
+  '/ar/services': typeof ArServicesRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/ar': typeof ArIndexRoute
+  '/blog': typeof BlogIndexRoute
+  '/ar/blog/$slug': typeof ArBlogSlugRoute
+  '/ar/blog': typeof ArBlogIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/a-propos': typeof AProposRoute
+  '/climatisation': typeof ClimatisationRoute
+  '/confidentialite': typeof ConfidentialiteRoute
+  '/contact': typeof ContactRoute
+  '/electromenager': typeof ElectromenagerRoute
+  '/electronique-tv': typeof ElectroniqueTvRoute
+  '/machines-a-cafe': typeof MachinesACafeRoute
+  '/mentions-legales': typeof MentionsLegalesRoute
+  '/partenariat-sav': typeof PartenariatSavRoute
+  '/services': typeof ServicesRoute
+  '/ar/a-propos': typeof ArAProposRoute
+  '/ar/climatisation': typeof ArClimatisationRoute
+  '/ar/confidentialite': typeof ArConfidentialiteRoute
+  '/ar/contact': typeof ArContactRoute
+  '/ar/electromenager': typeof ArElectromenagerRoute
+  '/ar/electronique-tv': typeof ArElectroniqueTvRoute
+  '/ar/machines-a-cafe': typeof ArMachinesACafeRoute
+  '/ar/mentions-legales': typeof ArMentionsLegalesRoute
+  '/ar/partenariat-sav': typeof ArPartenariatSavRoute
+  '/ar/services': typeof ArServicesRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/ar/': typeof ArIndexRoute
+  '/blog/': typeof BlogIndexRoute
+  '/ar/blog/$slug': typeof ArBlogSlugRoute
+  '/ar/blog/': typeof ArBlogIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/a-propos'
+    | '/climatisation'
+    | '/confidentialite'
+    | '/contact'
+    | '/electromenager'
+    | '/electronique-tv'
+    | '/machines-a-cafe'
+    | '/mentions-legales'
+    | '/partenariat-sav'
+    | '/services'
+    | '/ar/a-propos'
+    | '/ar/climatisation'
+    | '/ar/confidentialite'
+    | '/ar/contact'
+    | '/ar/electromenager'
+    | '/ar/electronique-tv'
+    | '/ar/machines-a-cafe'
+    | '/ar/mentions-legales'
+    | '/ar/partenariat-sav'
+    | '/ar/services'
+    | '/blog/$slug'
+    | '/ar/'
+    | '/blog/'
+    | '/ar/blog/$slug'
+    | '/ar/blog/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/a-propos'
+    | '/climatisation'
+    | '/confidentialite'
+    | '/contact'
+    | '/electromenager'
+    | '/electronique-tv'
+    | '/machines-a-cafe'
+    | '/mentions-legales'
+    | '/partenariat-sav'
+    | '/services'
+    | '/ar/a-propos'
+    | '/ar/climatisation'
+    | '/ar/confidentialite'
+    | '/ar/contact'
+    | '/ar/electromenager'
+    | '/ar/electronique-tv'
+    | '/ar/machines-a-cafe'
+    | '/ar/mentions-legales'
+    | '/ar/partenariat-sav'
+    | '/ar/services'
+    | '/blog/$slug'
+    | '/ar'
+    | '/blog'
+    | '/ar/blog/$slug'
+    | '/ar/blog'
+  id:
+    | '__root__'
+    | '/'
+    | '/a-propos'
+    | '/climatisation'
+    | '/confidentialite'
+    | '/contact'
+    | '/electromenager'
+    | '/electronique-tv'
+    | '/machines-a-cafe'
+    | '/mentions-legales'
+    | '/partenariat-sav'
+    | '/services'
+    | '/ar/a-propos'
+    | '/ar/climatisation'
+    | '/ar/confidentialite'
+    | '/ar/contact'
+    | '/ar/electromenager'
+    | '/ar/electronique-tv'
+    | '/ar/machines-a-cafe'
+    | '/ar/mentions-legales'
+    | '/ar/partenariat-sav'
+    | '/ar/services'
+    | '/blog/$slug'
+    | '/ar/'
+    | '/blog/'
+    | '/ar/blog/$slug'
+    | '/ar/blog/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AProposRoute: typeof AProposRoute
+  ClimatisationRoute: typeof ClimatisationRoute
+  ConfidentialiteRoute: typeof ConfidentialiteRoute
+  ContactRoute: typeof ContactRoute
+  ElectromenagerRoute: typeof ElectromenagerRoute
+  ElectroniqueTvRoute: typeof ElectroniqueTvRoute
+  MachinesACafeRoute: typeof MachinesACafeRoute
+  MentionsLegalesRoute: typeof MentionsLegalesRoute
+  PartenariatSavRoute: typeof PartenariatSavRoute
+  ServicesRoute: typeof ServicesRoute
+  ArAProposRoute: typeof ArAProposRoute
+  ArClimatisationRoute: typeof ArClimatisationRoute
+  ArConfidentialiteRoute: typeof ArConfidentialiteRoute
+  ArContactRoute: typeof ArContactRoute
+  ArElectromenagerRoute: typeof ArElectromenagerRoute
+  ArElectroniqueTvRoute: typeof ArElectroniqueTvRoute
+  ArMachinesACafeRoute: typeof ArMachinesACafeRoute
+  ArMentionsLegalesRoute: typeof ArMentionsLegalesRoute
+  ArPartenariatSavRoute: typeof ArPartenariatSavRoute
+  ArServicesRoute: typeof ArServicesRoute
+  BlogSlugRoute: typeof BlogSlugRoute
+  ArIndexRoute: typeof ArIndexRoute
+  BlogIndexRoute: typeof BlogIndexRoute
+  ArBlogSlugRoute: typeof ArBlogSlugRoute
+  ArBlogIndexRoute: typeof ArBlogIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +377,211 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/a-propos': {
+      id: '/a-propos'
+      path: '/a-propos'
+      fullPath: '/a-propos'
+      preLoaderRoute: typeof AProposRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/climatisation': {
+      id: '/climatisation'
+      path: '/climatisation'
+      fullPath: '/climatisation'
+      preLoaderRoute: typeof ClimatisationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/confidentialite': {
+      id: '/confidentialite'
+      path: '/confidentialite'
+      fullPath: '/confidentialite'
+      preLoaderRoute: typeof ConfidentialiteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/electromenager': {
+      id: '/electromenager'
+      path: '/electromenager'
+      fullPath: '/electromenager'
+      preLoaderRoute: typeof ElectromenagerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/electronique-tv': {
+      id: '/electronique-tv'
+      path: '/electronique-tv'
+      fullPath: '/electronique-tv'
+      preLoaderRoute: typeof ElectroniqueTvRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/machines-a-cafe': {
+      id: '/machines-a-cafe'
+      path: '/machines-a-cafe'
+      fullPath: '/machines-a-cafe'
+      preLoaderRoute: typeof MachinesACafeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mentions-legales': {
+      id: '/mentions-legales'
+      path: '/mentions-legales'
+      fullPath: '/mentions-legales'
+      preLoaderRoute: typeof MentionsLegalesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/partenariat-sav': {
+      id: '/partenariat-sav'
+      path: '/partenariat-sav'
+      fullPath: '/partenariat-sav'
+      preLoaderRoute: typeof PartenariatSavRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services': {
+      id: '/services'
+      path: '/services'
+      fullPath: '/services'
+      preLoaderRoute: typeof ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ar/': {
+      id: '/ar/'
+      path: '/ar'
+      fullPath: '/ar/'
+      preLoaderRoute: typeof ArIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ar/a-propos': {
+      id: '/ar/a-propos'
+      path: '/ar/a-propos'
+      fullPath: '/ar/a-propos'
+      preLoaderRoute: typeof ArAProposRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ar/climatisation': {
+      id: '/ar/climatisation'
+      path: '/ar/climatisation'
+      fullPath: '/ar/climatisation'
+      preLoaderRoute: typeof ArClimatisationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ar/confidentialite': {
+      id: '/ar/confidentialite'
+      path: '/ar/confidentialite'
+      fullPath: '/ar/confidentialite'
+      preLoaderRoute: typeof ArConfidentialiteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ar/contact': {
+      id: '/ar/contact'
+      path: '/ar/contact'
+      fullPath: '/ar/contact'
+      preLoaderRoute: typeof ArContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ar/electromenager': {
+      id: '/ar/electromenager'
+      path: '/ar/electromenager'
+      fullPath: '/ar/electromenager'
+      preLoaderRoute: typeof ArElectromenagerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ar/electronique-tv': {
+      id: '/ar/electronique-tv'
+      path: '/ar/electronique-tv'
+      fullPath: '/ar/electronique-tv'
+      preLoaderRoute: typeof ArElectroniqueTvRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ar/machines-a-cafe': {
+      id: '/ar/machines-a-cafe'
+      path: '/ar/machines-a-cafe'
+      fullPath: '/ar/machines-a-cafe'
+      preLoaderRoute: typeof ArMachinesACafeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ar/mentions-legales': {
+      id: '/ar/mentions-legales'
+      path: '/ar/mentions-legales'
+      fullPath: '/ar/mentions-legales'
+      preLoaderRoute: typeof ArMentionsLegalesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ar/partenariat-sav': {
+      id: '/ar/partenariat-sav'
+      path: '/ar/partenariat-sav'
+      fullPath: '/ar/partenariat-sav'
+      preLoaderRoute: typeof ArPartenariatSavRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ar/services': {
+      id: '/ar/services'
+      path: '/ar/services'
+      fullPath: '/ar/services'
+      preLoaderRoute: typeof ArServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/': {
+      id: '/blog/'
+      path: '/blog'
+      fullPath: '/blog/'
+      preLoaderRoute: typeof BlogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/$slug': {
+      id: '/blog/$slug'
+      path: '/blog/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ar/blog/': {
+      id: '/ar/blog/'
+      path: '/ar/blog'
+      fullPath: '/ar/blog/'
+      preLoaderRoute: typeof ArBlogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ar/blog/$slug': {
+      id: '/ar/blog/$slug'
+      path: '/ar/blog/$slug'
+      fullPath: '/ar/blog/$slug'
+      preLoaderRoute: typeof ArBlogSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AProposRoute: AProposRoute,
+  ClimatisationRoute: ClimatisationRoute,
+  ConfidentialiteRoute: ConfidentialiteRoute,
+  ContactRoute: ContactRoute,
+  ElectromenagerRoute: ElectromenagerRoute,
+  ElectroniqueTvRoute: ElectroniqueTvRoute,
+  MachinesACafeRoute: MachinesACafeRoute,
+  MentionsLegalesRoute: MentionsLegalesRoute,
+  PartenariatSavRoute: PartenariatSavRoute,
+  ServicesRoute: ServicesRoute,
+  ArAProposRoute: ArAProposRoute,
+  ArClimatisationRoute: ArClimatisationRoute,
+  ArConfidentialiteRoute: ArConfidentialiteRoute,
+  ArContactRoute: ArContactRoute,
+  ArElectromenagerRoute: ArElectromenagerRoute,
+  ArElectroniqueTvRoute: ArElectroniqueTvRoute,
+  ArMachinesACafeRoute: ArMachinesACafeRoute,
+  ArMentionsLegalesRoute: ArMentionsLegalesRoute,
+  ArPartenariatSavRoute: ArPartenariatSavRoute,
+  ArServicesRoute: ArServicesRoute,
+  BlogSlugRoute: BlogSlugRoute,
+  ArIndexRoute: ArIndexRoute,
+  BlogIndexRoute: BlogIndexRoute,
+  ArBlogSlugRoute: ArBlogSlugRoute,
+  ArBlogIndexRoute: ArBlogIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

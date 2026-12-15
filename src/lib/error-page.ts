@@ -1,30 +1,59 @@
-export function renderErrorPage(): string {
+// Last-resort page for when the app itself cannot render, so it can't use the i18n copy or components.
+const text = {
+  fr: {
+    lang: "fr-MA",
+    dir: "ltr",
+    title: "Cette page n’a pas pu s’afficher.",
+    body: "Un problème est survenu de notre côté. Réessayez, ou revenez à l’accueil.",
+    retry: "Réessayer",
+    home: "Retour à l’accueil",
+    homeHref: "/",
+  },
+  ar: {
+    lang: "ar-MA",
+    dir: "rtl",
+    title: "تعذر عرض هذه الصفحة.",
+    body: "حدث خلل من جهتنا. أعيدوا المحاولة أو عودوا إلى الرئيسية.",
+    retry: "إعادة المحاولة",
+    home: "العودة إلى الرئيسية",
+    homeHref: "/ar",
+  },
+};
+
+export function renderErrorPage(url = "/"): string {
+  const { pathname } = new URL(url, "http://localhost");
+  const t = pathname === "/ar" || pathname.startsWith("/ar/") ? text.ar : text.fr;
   return `<!doctype html>
-<html lang="en">
+<html lang="${t.lang}" dir="${t.dir}">
   <head>
     <meta charset="utf-8" />
-    <title>This page didn't load</title>
+    <title>${t.title} | All Services Pro</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
     <style>
-      body { font: 15px/1.5 system-ui, -apple-system, sans-serif; background: #fafafa; color: #111; display: grid; place-items: center; min-height: 100vh; margin: 0; padding: 1.5rem; }
-      .card { max-width: 28rem; width: 100%; text-align: center; padding: 2rem; }
-      h1 { font-size: 1.25rem; margin: 0 0 0.5rem; }
-      p { color: #4b5563; margin: 0 0 1.5rem; }
-      .actions { display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; }
-      a, button { padding: 0.5rem 1rem; border-radius: 0.375rem; font: inherit; cursor: pointer; text-decoration: none; border: 1px solid transparent; }
-      .primary { background: #111; color: #fff; }
-      .secondary { background: #fff; color: #111; border-color: #d1d5db; }
+      body { font: 17px/1.6 Manrope, Cairo, system-ui, -apple-system, sans-serif; background: #fcfaf6; color: #05213f; display: grid; place-items: center; min-height: 100vh; margin: 0; }
+      .card { max-width: 32rem; padding: 2rem; text-align: center; }
+      h1 { font-size: 2rem; line-height: 1.25; margin: 1.5rem 0 0.5rem; }
+      p { margin: 0 0 1.75rem; }
+      .actions { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
+      a, button { padding: 0.8rem 1.5rem; border-radius: 999px; font: inherit; font-weight: 700; cursor: pointer; text-decoration: none; color: inherit; border: 1px solid transparent; }
+      .primary { background: #f68b14; }
+      .secondary { background: #fff; border-color: #c3ccd8; }
     </style>
   </head>
   <body>
-    <div class="card">
-      <h1>This page didn't load</h1>
-      <p>Something went wrong on our end. You can try refreshing or head back home.</p>
+    <main class="card">
+      <svg viewBox="0 0 64 64" width="120" fill="none" stroke="#155fdf" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M22.3 58.8A28.5 28.5 0 1 1 54.5 49.5" stroke-width="4" />
+        <path d="M21 32 30 41 45 22" stroke-width="6" />
+      </svg>
+      <h1>${t.title}</h1>
+      <p>${t.body}</p>
       <div class="actions">
-        <button class="primary" onclick="location.reload()">Try again</button>
-        <a class="secondary" href="/">Go home</a>
+        <button class="primary" onclick="location.reload()">${t.retry}</button>
+        <a class="secondary" href="${t.homeHref}">${t.home}</a>
       </div>
-    </div>
+    </main>
   </body>
 </html>`;
 }

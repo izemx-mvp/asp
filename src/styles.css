@@ -166,16 +166,53 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: "Manrope", "Cairo", ui-sans-serif, system-ui, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  [dir="rtl"] body {
+    font-family: "Cairo", "Manrope", ui-sans-serif, system-ui, sans-serif;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--brand-blue);
+    outline-offset: 3px;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: var(--brand-yellow);
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--brand-yellow) 55%, white);
   }
 }
 
 .blueprint-grid {
-  background-image: linear-gradient(to right, color-mix(in oklab, var(--brand-blue) 6%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in oklab, var(--brand-blue) 6%, transparent) 1px, transparent 1px);
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in oklab, var(--brand-blue) 6%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--brand-blue) 6%, transparent) 1px,
+      transparent 1px
+    );
   background-size: 32px 32px;
 }
 
 .rainbow-rule {
-  background: linear-gradient(90deg, var(--brand-blue), var(--brand-green), var(--brand-yellow), var(--brand-orange), var(--brand-red));
+  background: linear-gradient(
+    90deg,
+    var(--brand-blue),
+    var(--brand-green),
+    var(--brand-yellow),
+    var(--brand-orange),
+    var(--brand-red)
+  );
 }
 
 .service-ring {
@@ -191,15 +228,398 @@
   animation: float-soft 5s ease-in-out infinite;
 }
 
-@keyframes service-spin { to { transform: rotate(360deg); } }
-@keyframes clock-sweep { from { transform: rotate(-12deg); } to { transform: rotate(12deg); } }
-@keyframes float-soft { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+/* Layout primitives */
+@utility wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1280px;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+@utility section-y {
+  padding-block: clamp(5rem, 9vw, 8rem);
+}
+
+/* Display type. Arabic is cursive, so it never gets negative tracking. */
+@utility display {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  text-wrap: balance;
+  white-space: pre-line;
+  [dir="rtl"] & {
+    letter-spacing: 0;
+    line-height: 1.35;
+  }
+}
+
+@utility display-xl {
+  font-size: clamp(2.5rem, 5.4vw, 4.5rem);
+}
+
+@utility display-lg {
+  font-size: clamp(2rem, 4vw, 3.25rem);
+}
+
+@utility display-md {
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+}
+
+@utility mono-tag {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  [dir="rtl"] & {
+    font-family: inherit;
+    letter-spacing: 0;
+    font-size: 0.75rem;
+  }
+}
+
+@utility surface {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 1.5rem;
+  box-shadow:
+    0 1px 2px color-mix(in oklab, var(--brand-navy) 5%, transparent),
+    0 12px 32px -16px color-mix(in oklab, var(--brand-navy) 16%, transparent);
+}
+
+@utility surface-hover {
+  transition:
+    transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-color 0.3s,
+    box-shadow 0.3s;
+  &:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in oklab, var(--tint, var(--brand-blue)) 55%, white);
+    box-shadow:
+      0 2px 4px color-mix(in oklab, var(--brand-navy) 5%, transparent),
+      0 24px 48px -20px color-mix(in oklab, var(--tint, var(--brand-blue)) 45%, transparent);
+  }
+}
+
+/* Service tints: --tint is the fill, --tint-ink is the AA-safe text shade, --tint-soft the wash. */
+.tone-blue {
+  --tint: var(--brand-blue);
+}
+.tone-green {
+  --tint: var(--brand-green);
+}
+.tone-orange {
+  --tint: var(--brand-orange);
+}
+.tone-red {
+  --tint: var(--brand-red);
+}
+.tone-blue,
+.tone-green,
+.tone-orange,
+.tone-red {
+  --tint-ink: color-mix(in oklab, var(--tint) 58%, var(--brand-navy));
+  --tint-soft: color-mix(in oklab, var(--tint) 11%, white);
+}
+
+.blueprint-grid-dark {
+  background-image:
+    linear-gradient(to right, oklch(1 0 0 / 5%) 1px, transparent 1px),
+    linear-gradient(to bottom, oklch(1 0 0 / 5%) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Fades a grid out towards its edges so it never ends on a hard line. */
+.grid-fade {
+  mask-image: radial-gradient(ellipse 75% 75% at 60% 40%, black 35%, transparent 100%);
+}
+
+/* Shine sweep on primary CTAs */
+.shine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 35%, oklch(1 0 0 / 45%) 50%, transparent 65%);
+  transform: translateX(-110%);
+}
+.shine:hover::after {
+  transform: translateX(110%);
+  transition: transform 0.7s ease;
+}
+
+/* Device illustration micro-animations: on card hover, or always inside .fx-live */
+.fx-spin,
+.fx-air,
+.fx-steam,
+.fx-flicker {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.group:hover .fx-spin,
+.fx-live .fx-spin {
+  animation: service-spin 7s linear infinite;
+}
+.group:hover .fx-air,
+.fx-live .fx-air {
+  animation: fx-air 2.2s ease-in-out infinite;
+}
+.group:hover .fx-steam,
+.fx-live .fx-steam {
+  animation: fx-steam 2.4s ease-in-out infinite;
+}
+.group:hover .fx-flicker,
+.fx-live .fx-flicker {
+  animation: fx-flicker 2.6s steps(1) infinite;
+}
+.fx-d1 {
+  animation-delay: 0.25s !important;
+}
+.fx-d2 {
+  animation-delay: 0.5s !important;
+}
+
+.wa-pulse {
+  animation: wa-pulse 2.8s ease-out infinite;
+}
+.map-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: map-pulse 2.8s ease-out infinite;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+@keyframes fx-air {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(7px);
+    opacity: 0.45;
+  }
+}
+@keyframes fx-steam {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateY(-7px);
+    opacity: 0.35;
+  }
+}
+@keyframes fx-flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  12% {
+    opacity: 0.35;
+  }
+  18% {
+    opacity: 1;
+  }
+  55% {
+    opacity: 0.6;
+  }
+  60% {
+    opacity: 1;
+  }
+}
+@keyframes wa-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--brand-green) 55%, transparent);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 18px transparent;
+  }
+}
+@keyframes map-pulse {
+  0% {
+    transform: scale(0.5);
+    opacity: 0.7;
+  }
+  80%,
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+@keyframes service-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes clock-sweep {
+  from {
+    transform: rotate(-12deg);
+  }
+  to {
+    transform: rotate(12deg);
+  }
+}
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+
+/* ---------- Redesign primitives ---------- */
+@utility display-2xl {
+  font-size: clamp(2.9rem, 7.6vw, 6.6rem);
+  line-height: 0.98;
+  [dir="rtl"] & {
+    line-height: 1.3;
+  }
+}
+
+/* Big outlined numerals used as section and card indexes. */
+@utility numeral {
+  font-weight: 800;
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: transparent;
+  -webkit-text-stroke: 1.5px color-mix(in oklab, var(--tint, var(--brand-blue)) 55%, transparent);
+}
+
+/* Small uppercase label with a leading rule: "01 — Expertises". */
+@utility kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  [dir="rtl"] & {
+    letter-spacing: 0;
+    font-size: 0.9rem;
+  }
+}
+
+/* Readable text over photos. */
+.photo-shade {
+  background: linear-gradient(
+    to top,
+    color-mix(in oklab, var(--brand-navy) 92%, transparent) 0%,
+    color-mix(in oklab, var(--brand-navy) 55%, transparent) 38%,
+    transparent 72%
+  );
+}
+.photo-shade-side {
+  background: linear-gradient(
+    to right,
+    color-mix(in oklab, var(--brand-navy) 94%, transparent) 0%,
+    color-mix(in oklab, var(--brand-navy) 70%, transparent) 45%,
+    color-mix(in oklab, var(--brand-navy) 15%, transparent) 100%
+  );
+}
+[dir="rtl"] .photo-shade-side {
+  background: linear-gradient(
+    to left,
+    color-mix(in oklab, var(--brand-navy) 94%, transparent) 0%,
+    color-mix(in oklab, var(--brand-navy) 70%, transparent) 45%,
+    color-mix(in oklab, var(--brand-navy) 15%, transparent) 100%
+  );
+}
+
+/* Infinite ticker. Content is duplicated once in the markup; the track moves by half its width. */
+.marquee {
+  display: flex;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+}
+.marquee-track {
+  display: flex;
+  flex-shrink: 0;
+  min-width: 100%;
+  animation: marquee 38s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+[dir="rtl"] .marquee-track {
+  animation-name: marquee-rtl;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes marquee-rtl {
+  to {
+    transform: translateX(50%);
+  }
+}
+
+/* Cursor-following glow on dark cards: --mx / --my are set from JS. */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.35s;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in oklab, var(--tint, var(--brand-blue)) 30%, transparent),
+    transparent 65%
+  );
+}
+.spotlight:hover::before {
+  opacity: 1;
+}
+
+/* Radar sweep on the zones card. */
+.radar-sweep {
+  transform-origin: center;
+  animation: service-spin 6s linear infinite;
+}
+
+.text-stroke-white {
+  color: transparent;
+  -webkit-text-stroke: 1.5px oklch(1 0 0 / 55%);
+}
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  .marquee-track {
+    animation: none !important;
   }
 }
